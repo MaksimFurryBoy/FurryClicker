@@ -13,7 +13,10 @@ from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-REPO = Path(r"C:\Users\Максим\Desktop\FurryFox\FurryFoxClicker")
+REPO = Path(__file__).resolve().parent.parent
+
+# this file defines the patterns, so it must not be scanned for them
+SELF = Path(__file__).resolve()
 
 CRED = re.compile(
     r"(?i)\b("
@@ -64,6 +67,9 @@ for rel in tracked:
     path = REPO / rel
     if not path.exists():
         report.append((rel, "файл отсутствует"))
+        continue
+    if path.resolve() == SELF:
+        print(f"    пропущен (сам аудит): {rel}")
         continue
     if path.name in SECRET_FILES:
         report.append((rel, "ФАЙЛ СЕКРЕТОВ НЕ ДОЛЖЕН БЫТЬ В РЕПОЗИТОРИИ"))
