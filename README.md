@@ -1,33 +1,33 @@
 # FurryClicker
 
-Open-source autoclicker for Windows with a cat. A real desktop app вЂ”
+Open-source autoclicker for Windows with a cat. A real desktop app —
 Tauri 2 (Rust) + system WebView2. No browser, no internet, no admin rights.
 
 ![FurryClicker](docs/preview.png)
 
-*English below В· Р СѓСЃСЃРєР°СЏ РІРµСЂСЃРёСЏ: [README.ru.md](README.ru.md)*
+*English below · Русская версия: [README.ru.md](README.ru.md)*
 
 ## Features
 
-- **Speed** вЂ” N clicks per **second / minute / hour**, or choose any custom
+- **Speed** — N clicks per **second / minute / hour**, or choose any custom
   period in seconds, or type the interval in milliseconds directly.
-- **Click type** вЂ” left / middle / right mouse button or any keyboard key,
+- **Click type** — left / middle / right mouse button or any keyboard key,
   optional double click.
-- **Hold** вЂ” click or hold, with the hold time set as a percentage of the interval.
-- **Hotkey** вЂ” global (works while the window is minimized), modes *Toggle* and
+- **Hold** — click or hold, with the hold time set as a percentage of the interval.
+- **Hotkey** — global (works while the window is minimized), modes *Toggle* and
   *Hold*, any key you want.
-- **Limits** вЂ” stop after N clicks or after N seconds.
-- **Speed spread** вЂ” В±N% random jitter on every interval.
-- **Corner stop** вЂ” pauses when the cursor approaches a screen corner.
-- **Custom zones** вЂ” mark a rectangle on screen; the clicker stops, pauses or
+- **Limits** — stop after N clicks or after N seconds.
+- **Speed spread** — В±N% random jitter on every interval.
+- **Corner stop** — pauses when the cursor approaches a screen corner.
+- **Custom zones** — mark a rectangle on screen; the clicker stops, pauses or
   starts when the cursor enters it.
-- **Click points** вЂ” a list of screen points the clicker visits in order.
-- **Profiles** вЂ” named sets of settings, stored on disk.
-- **Two themes** вЂ” dark (black/grey) and light (white/pink).
-- **The cat** вЂ” gets bored when idle, shows *"РљР»РёРєР°СЋ!"* while clicking,
+- **Click points** — a list of screen points the clicker visits in order.
+- **Profiles** — named sets of settings, stored on disk.
+- **Two themes** — dark (black/grey) and light (white/pink).
+- **The cat** — gets bored when idle, shows *"Кликаю!"* while clicking,
   and winks (and shrinks slightly) when you click on it for 2.5 s.
-- **Self-guard** вЂ” never clicks inside its own window.
-- **Click test** вЂ” the target button in the title bar waits 5 seconds, then
+- **Self-guard** — never clicks inside its own window.
+- **Click test** — the target button in the title bar waits 5 seconds, then
   clicks 3 times at the cursor position so you can verify Win32 clicks reach
   the target window.
 
@@ -86,4 +86,4 @@ The cat drawings and the app icon are original artwork created for this project.
 
 ## License
 
-MIT вЂ” see [LICENSE](LICENSE).
+MIT — see [LICENSE](LICENSE).
