@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>FurryClicker — выбор области</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0;overflow:hidden;user-select:none;
+    font:13px/1.45 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;
+    background:#141618;color:#f1f3f5;border-radius:14px}
+  .box{height:100%;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:12px 16px;
+    border:1px solid #2e3237;border-radius:14px;background:linear-gradient(180deg,#191c1f,#141618)}
+  .top{display:flex;align-items:center;gap:8px;font-weight:800;font-size:12.5px}
+  .top .dot{width:8px;height:8px;border-radius:50%;background:#ef6d97;box-shadow:0 0 10px #ef6d97}
+  .top .pos{margin-left:auto;font-weight:700;font-size:11.5px;color:#a4acb4;font-variant-numeric:tabular-nums}
+  .hint{font-size:11.8px;color:#a4acb4;line-height:1.4}
+  .hint b{color:#f1f3f5}
+  kbd{background:#0f1113;border:1px solid #34383e;border-bottom-width:2px;border-radius:5px;
+    padding:1px 6px;font-size:10.5px;font-weight:800;color:#c9d0d6;font-family:inherit}
+  .row{display:flex;gap:8px;align-items:center}
+  .pill{padding:3px 9px;border-radius:99px;background:rgba(239,109,151,.14);color:#ef6d97;
+    font-size:10.5px;font-weight:800;letter-spacing:.4px}
+  button{height:28px;padding:0 12px;border-radius:8px;border:1px solid #34383e;background:#0f1113;color:#f1f3f5;
+    font:inherit;font-weight:700;font-size:11.5px;cursor:pointer}
+  button:hover{border-color:#4a4f56}
+  button.p{background:#ef6d97;border-color:#ef6d97;color:#fff}
+</style>
+</head>
+<body>
+<div class="box">
+  <div class="top">
+    <span class="dot"></span>
+    <span id="title">Зона остановки</span>
+    <span class="pos" id="pos">0, 0</span>
+  </div>
+  <div class="hint" id="hint">Поставьте курсор в первый угол и нажмите <kbd>Пробел</kbd></div>
+  <div class="row">
+    <span class="pill" id="stage">угол 1 из 2</span>
+    <span style="flex:1"></span>
+    <button id="cancel">Отмена <kbd>Esc</kbd></button>
+    <button class="p" id="ok">Готово</button>
+  </div>
+</div>
+
+<script>
+const { invoke } = window.__TAURI__.core;
+const params = new URLSearchParams(location.search);
+const mode = params.get("mode") === "points" ? "points" : "zone";
+
+const posEl = document.getElementById("pos");
+const hintEl = document.getElementById("hint");
+const stageEl = document.getElementById("stage");
+const titleEl = document.getElementById("title");
+
+let anchor = null;
+const points = [];
+
+const isPoints = mode === "points";
+titleEl.textContent = isPoints ? "Точки клика" : "Зона остановки";
+
+function paint() {
+  if (isPoints) {
+    stageEl.textContent = points.length ? `точек: ${points.length}` : "точек нет";
+    hintEl.innerHTML = points.length
+      ? "Нажмите <kbd>Пробел</kbd>, чтобы добавить ещё, <kbd>Enter</kbd> — закончить"
+      : "Наведите курсор и нажмите <kbd>Пробел</kbd>, чтобы добавить точку";
+  } else {
+    stageEl.textContent = anchor ? "угол 2 из 2" : "угол 1 из 2";
+    hintEl.innerHTML = anchor
+      ? "Теперь второй угол зоны — и <kbd>Пробел</kbd>"
+      : "Поставьте курсор в первый угол и нажмите <kbd>Пробел</kbd>";
+  }
+}
+paint();
+
+async function tick() {
+  try {
+    const [x, y] = await invoke("cursor_position");
+    posEl.textContent = `${x}, ${y}`;
+  } catch (e) {}
+  setTimeout(tick, 60);
+}
+tick();
+
+async function finish() {
+  if (isPoints) {
+    if (!points.length) {
+      await invoke("overlay_cancel");
+      return;
+    }
+    await invoke("overlay_commit", { mode, payload: { points } });
+    return;
+  }
+  if (!anchor) {
+    await invoke("overlay_cancel");
+    return;
+  }
+  await invoke("overlay_cancel");
+}
+
+async function addPoint() {
+  const [x, y] = await invoke("cursor_position");
+  if (isPoints) {
+    points.push({ x, y });
+    paint();
+    return;
+  }
+  if (!anchor) {
+    anchor = { x, y };
+    stageEl.textContent = "угол 2 из 2";
+    paint();
+    return;
+  }
+  const x1 = Math.min(anchor.x, x);
+  const y1 = Math.min(anchor.y, y);
+  const w = Math.abs(x - anchor.x);
+  const h = Math.abs(y - anchor.y);
+  if (w < 5 || h < 5) {
+    anchor = null;
+    paint();
+    return;
+  }
+  await invoke("overlay_commit", { mode: "zone", payload: { x: x1, y: y1, w, h } });
+}
+
+document.addEventListener("keydown", async (e) => {
+  if (e.code === "Space") {
+    e.preventDefault();
+    await addPoint();
+  } else if (e.key === "Enter") {
+    e.preventDefault();
+    await finish();
+  } else if (e.key === "Escape") {
+    await invoke("overlay_cancel");
+  }
+});
+
+document.getElementById("ok").addEventListener("click", finish);
+document.getElementById("cancel").addEventListener("click", () => invoke("overlay_cancel"));
+</script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "furryclicker",
+  "version": "1.0.0",
+  "description": "FurryClicker — open-source autoclicker for Windows with a cat",
+  "license": "MIT",
+  "author": "FurryClicker contributors",
+  "private": true,
+  "scripts": {
+    "dev": "tauri dev",
+    "build": "tauri build",
+    "icons": "tauri icon icons/source.png"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2"
+  }
+}
