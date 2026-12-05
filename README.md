@@ -33,11 +33,11 @@ Tauri 2 (Rust) + system WebView2. No browser, no internet, no admin rights.
 
 ## Download
 
-The project does not host prebuilt binaries. Build it yourself in a minute —
+The project does not host prebuilt binaries. The repository: https://github.com/MaksimFurryBoy/FurryClicker Build it yourself in a minute —
 the app is tiny and has no external runtime dependencies besides WebView2.
 
 ```bash
-git clone https://github.com/<your-name>/FurryClicker.git
+git clone https://github.com/MaksimFurryBoy/FurryClicker.git
 cd FurryClicker
 npm install        # installs @tauri-apps/cli
 npm run build      # builds FurryClicker.exe + NSIS installer
