@@ -14,7 +14,7 @@
 Открой PowerShell в папке проекта:
 
 ```powershell
-cd "C:\Users\Максим\Desktop\FurryFox\FurryFoxClicker"
+cd "<папка с проектом>"
 ```
 
 Сначала проверь, что репозиторий чистый:

@@ -2,7 +2,7 @@
 
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
-use tauri::{AppHandle, Emitter, Manager};
+use tauri::{AppHandle, Emitter};
 
 use crate::config::Config;
 use crate::state::AppState;
@@ -29,6 +29,14 @@ fn sleep_ms(ms: f64) {
     }
 }
 
+/// Своё окно мешает кликам, только когда клик пришёлся бы по нему самому
+/// (курсор над видимым окном нашего процесса). Свёрнутое или спрятанное
+/// окно не мешает кликеру работать.
+fn our_window_blocks(_st: &AppState) -> bool {
+    let (x, y) = win32::cursor_pos();
+    win32::point_in_our_window(x, y, std::process::id())
+}
+
 struct Rng(u64);
 
 impl Rng {
@@ -51,19 +59,6 @@ impl Rng {
     fn signed(&mut self) -> f64 {
         self.next_f64() * 2.0 - 1.0
     }
-}
-
-/// Окно кликера держим в кэше: спрашивать у WebView на каждом тике слишком дорого.
-fn cached_window(app: &AppHandle, _st: &AppState) -> Option<tauri::WebviewWindow> {
-    static HANDLE: std::sync::OnceLock<tauri::WebviewWindow> = std::sync::OnceLock::new();
-    if let Some(w) = HANDLE.get() {
-        return Some(w.clone());
-    }
-    if let Some(w) = app.get_webview_window("main") {
-        let _ = HANDLE.set(w.clone());
-        return Some(w);
-    }
-    None
 }
 
 fn emit(app: &AppHandle, st: &AppState) {
@@ -106,14 +101,14 @@ pub fn spawn(app: AppHandle, st: AppState) {
     {
         let st = st.clone();
         std::thread::spawn(move || {
-            let mut prev_down = false;
+            let mut prev_down = win32::is_down(st.config().hotkey_vk);
             loop {
                 std::thread::sleep(Duration::from_millis(12));
                 let cfg = st.config();
                 let running = st.runtime.lock().unwrap().running;
                 let paused = st.runtime.lock().unwrap().paused;
 
-                let down = win32::pressed_once(cfg.hotkey_vk);
+                let down = win32::is_down(cfg.hotkey_vk);
                 let esc = win32::is_down(0x1B);
 
                 if esc && running {
@@ -121,6 +116,7 @@ pub fn spawn(app: AppHandle, st: AppState) {
                     prev_down = down;
                     continue;
                 }
+
 
                 if cfg.hotkey_mode == "hold" {
                     if down && !running {
@@ -161,31 +157,12 @@ pub fn spawn(app: AppHandle, st: AppState) {
             let cfg = st.config();
             let (cx, cy) = win32::cursor_pos();
 
-            // внутри своего окна не кликаем: иначе кликер будет нажимать сам себе
-            let our_pid = std::process::id();
-            let blocked = if win32::foreground_pid() == our_pid {
-                true
-            } else {
-                match cached_window(&app, &st) {
-                Some(win) => {
-                    let focused = win.is_focused().unwrap_or(false);
-                    let inside = match (win.outer_position(), win.outer_size()) {
-                        (Ok(pos), Ok(size)) => {
-                            cx >= pos.x
-                                && cx < pos.x + size.width as i32
-                                && cy >= pos.y
-                                && cy < pos.y + size.height as i32
-                        }
-                        _ => false,
-                    };
-                    focused || inside
-                }
-                None => false,
-                }
-            };
-            if blocked {
-                st.note("Окно кликера активно — клики пропускаются");
-                std::thread::sleep(Duration::from_millis(30));
+            // Внутри своего окна клики не отправляем (чтобы кликер не нажимал
+            // сам себе). Проверка по окну строго под курсором: свёрнутое окно
+            // при этом не мешает кликеру работать в других программах.
+            if our_window_blocks(&st) {
+                st.note("Курсор над окном кликера — клики пропускаются");
+                std::thread::sleep(Duration::from_millis(40));
                 continue;
             }
 

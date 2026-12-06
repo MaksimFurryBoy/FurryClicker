@@ -29,8 +29,35 @@ extern "system" {
     fn GetCursorPos(point: *mut Point) -> i32;
     fn SetCursorPos(x: i32, y: i32) -> i32;
     fn GetSystemMetrics(index: i32) -> i32;
-    fn GetForegroundWindow() -> isize;
     fn GetWindowThreadProcessId(hwnd: isize, pid: *mut u32) -> u32;
+}
+
+extern "system" {
+    fn WindowFromPoint(p: Point) -> isize;
+    fn IsWindowVisible(w: isize) -> i32;
+    fn GetAncestor(w: isize, flags: u32) -> isize;
+}
+
+const GA_ROOT: u32 = 2;
+
+/// Виден ли (на экране) какой-либо видимый элемент интерфейса в точке:
+/// он принадлежит нашему процессу и видимое окно — не нулевое.
+/// Точка на экране принадлежит какому-то видимому окну нашего процесса (клиентская область).
+pub fn point_in_our_window(x: i32, y: i32, our_pid: u32) -> bool {
+    unsafe {
+        let h = WindowFromPoint(Point { x, y });
+        if h == 0 || IsWindowVisible(h) == 0 {
+            return false;
+        }
+        let root = GetAncestor(h, GA_ROOT);
+        let root = if root == 0 { h } else { root };
+        if IsWindowVisible(root) == 0 {
+            return false;
+        }
+        let mut pid: u32 = 0;
+        GetWindowThreadProcessId(root, &mut pid);
+        pid == our_pid
+    }
 }
 
 #[link(name = "winmm")]
@@ -60,29 +87,6 @@ pub fn set_cursor(x: i32, y: i32) {
 
 pub fn screen_size() -> (i32, i32) {
     unsafe { (GetSystemMetrics(SM_CXSCREEN), GetSystemMetrics(SM_CYSCREEN)) }
-}
-
-/// PID процесса, которому принадлежит активное окно.
-pub fn foreground_pid() -> u32 {
-    unsafe {
-        let hwnd = GetForegroundWindow();
-        if hwnd == 0 {
-            return 0;
-        }
-        let mut pid: u32 = 0;
-        GetWindowThreadProcessId(hwnd, &mut pid);
-        pid
-    }
-}
-
-/// Нажатие с учётом того, что кнопка могла быть зажата раньше,
-/// плюс бит «держалась» из GetAsyncKeyState, чтобы авто-повтор не дёргал кликер.
-pub fn pressed_once(vk: u32) -> bool {
-    if vk == 0 {
-        return false;
-    }
-    let state = unsafe { GetAsyncKeyState(vk as i32) as u16 };
-    (state & 0x0001) != 0
 }
 
 pub fn is_down(vk: u32) -> bool {

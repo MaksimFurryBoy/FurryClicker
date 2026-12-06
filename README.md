@@ -87,3 +87,11 @@ The cat drawings and the app icon are original artwork created for this project.
 ## License
 
 MIT — see [LICENSE](LICENSE).
+
+## Changelog
+
+### 1.0.1
+- Fixed: the global hotkey (F4) now reliably toggles the clicker when the
+  window is minimized or hidden behind other apps.
+- The clicker sends no clicks while the cursor is over its own window,
+  but a minimized or hidden window no longer blocks clicking in other programs.
