@@ -1,4 +1,4 @@
-"""Verify the FurryClicker repository is clean and safe to publish.
+"""Verify the FurryAutoClicker repository is clean and safe to publish.
 
 Checks the working tree, the git index and the full git history for:
   * API keys, tokens, passwords, private keys,
@@ -53,7 +53,7 @@ def scan(name, text):
 
 
 print("=" * 68)
-print("ПРОВЕРКА РЕПОЗИТОРИЯ FurryClicker")
+print("ПРОВЕРКА РЕПОЗИТОРИЯ FurryAutoClicker")
 print("=" * 68)
 
 # ------------------------------------------------------------ tracked files

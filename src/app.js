@@ -1,4 +1,4 @@
-/* FurryClicker — логика интерфейса */
+/* FurryAutoClicker — логика интерфейса */
 
 const { invoke } = window.__TAURI__.core;
 const { listen } = window.__TAURI__.event;
@@ -755,7 +755,7 @@ async function boot() {
   renderConfig();
   renderLive();
 
-  addLog("FurryClicker запущен");
+  addLog("FurryAutoClicker запущен");
   addLog(`<b>профиль</b> «${esc(cfg.profile)}»`);
 
   setInterval(pollState, 120);

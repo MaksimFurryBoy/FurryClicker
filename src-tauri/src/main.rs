@@ -1,4 +1,4 @@
-// FurryClicker — открытый автокликер для Windows.
+// FurryAutoClicker — открытый автокликер для Windows.
 // Стек: Tauri 2 (Rust) + системный WebView2, интерфейс на HTML/CSS/JS.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
@@ -23,7 +23,7 @@ fn main() {
 
             app.manage(st.clone());
 
-            if std::env::var("FURRYCLICKER_OVERLAY_TEST").is_ok() {
+            if std::env::var("FURRYAUTOCLICKER_OVERLAY_TEST").is_ok() {
                 let h = app.handle().clone();
                 std::thread::spawn(move || {
                     std::thread::sleep(std::time::Duration::from_millis(2000));
@@ -61,5 +61,5 @@ fn main() {
             commands::test_click,
         ])
         .run(tauri::generate_context!())
-        .expect("не удалось запустить FurryClicker");
+        .expect("не удалось запустить FurryAutoClicker");
 }

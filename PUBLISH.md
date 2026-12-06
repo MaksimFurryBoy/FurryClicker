@@ -3,7 +3,7 @@
 ## 1. Создай пустой репозиторий
 
 1. Открой https://github.com/new
-2. **Repository name:** `FurryClicker`
+2. **Repository name:** `FurryAutoClicker`
 3. **Visibility:** Public
 4. **НЕ ставь** галочки «Add a README», «Add .gitignore», «Choose a license» —
    они уже есть в проекте.
@@ -28,7 +28,7 @@ python tools\audit_repo.py
 Затем привяжи удалённый репозиторий (**замени `ТВОЙ-ЛОГИН`**):
 
 ```powershell
-git remote add origin https://github.com/ТВОЙ-ЛОГИН/FurryClicker.git
+git remote add origin https://github.com/ТВОЙ-ЛОГИН/FurryAutoClicker.git
 git push -u origin main
 ```
 
@@ -42,7 +42,7 @@ Git попросит логин и пароль. Вместо пароля ну�
 
 ## 3. Проверь результат
 
-Открой `https://github.com/ТВОЙ-ЛОГИН/FurryClicker` — там должны быть
+Открой `https://github.com/ТВОЙ-ЛОГИН/FurryAutoClicker` — там должны быть
 исходники, README с превью, LICENSE и папка `.github/workflows`.
 
 ## 4. Сделай релиз с exe
@@ -54,7 +54,7 @@ git tag v1.0.0
 git push origin v1.0.0
 ```
 
-GitHub Actions соберёт `FurryClicker.exe` и установщик NSIS, после чего
+GitHub Actions соберёт `FurryAutoClicker.exe` и установщик NSIS, после чего
 опубликует их в **Releases**. Следи за прогрессом на вкладке **Actions**.
 
 Через ~10 минут в **Releases** появятся файлы для скачивания.
@@ -65,7 +65,7 @@ GitHub Actions соберёт `FurryClicker.exe` и установщик NSIS, �
 
 ```powershell
 git remote remove origin
-git remote add origin https://github.com/ТВОЙ-ЛОГИН/FurryClicker.git
+git remote add origin https://github.com/ТВОЙ-ЛОГИН/FurryAutoClicker.git
 ```
 
 **`Authentication failed`** — токен неверный или истёк. Создай новый.

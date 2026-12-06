@@ -1,10 +1,10 @@
-# FurryClicker
+# FurryAutoClicker
 
 Открытый автокликер для Windows с котом. Настоящее настольное приложение —
 Tauri 2 (Rust) + системный WebView2. Без браузера, без интернета, без прав
 администратора.
 
-![FurryClicker](docs/preview.png)
+![FurryAutoClicker](docs/preview.png)
 
 *Русская версия · English: [README.md](README.md)*
 
@@ -32,8 +32,8 @@ Tauri 2 (Rust) + системный WebView2. Без браузера, без и
 
 ## Скачать
 
-`FurryClicker.exe` в разделе **Releases** (портативная версия) или
-`FurryClicker_x.y.z_x64-setup.exe` (установщик).
+`FurryAutoClicker.exe` в разделе **Releases** (портативная версия) или
+`FurryAutoClicker_x.y.z_x64-setup.exe` (установщик).
 
 ## Сборка из исходников
 
@@ -42,7 +42,7 @@ Tauri 2 (Rust) + системный WebView2. Без браузера, без и
 ```bash
 npm install        # ставит @tauri-apps/cli
 npm run dev        # запуск с горячей перезагрузкой
-npm run build      # сборка FurryClicker.exe и установщика NSIS
+npm run build      # сборка FurryAutoClicker.exe и установщика NSIS
 ```
 
 Результат — в `src-tauri/target/release/` (установщик — в `bundle/nsis/`).
@@ -69,7 +69,7 @@ tools/                скрипты подготовки спрайтов ко�
 
 ## Данные и приватность
 
-Все настройки лежат локально в `%APPDATA%\com.furryclicker.app\settings.json`.
+Все настройки лежат локально в `%APPDATA%\com.furryautoclicker.app\settings.json`.
 Сетевого кода, телеметрии, аккаунтов и API-ключей в приложении нет.
 
 ## Графика

@@ -1,8 +1,8 @@
 [package]
-name = "furryclicker"
+name = "furryautoclicker"
 version = "1.0.1"
-description = "FurryClicker — open-source autoclicker for Windows"
-authors = ["FurryClicker contributors"]
+description = "FurryAutoClicker — open-source autoclicker for Windows"
+authors = ["FurryAutoClicker contributors"]
 license = "MIT"
 edition = "2021"
 rust-version = "1.77"

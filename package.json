@@ -1,9 +1,9 @@
 {
-  "name": "furryclicker",
+  "name": "furryautoclicker",
   "version": "1.0.1",
-  "description": "FurryClicker — open-source autoclicker for Windows with a cat",
+  "description": "FurryAutoClicker — open-source autoclicker for Windows with a cat",
   "license": "MIT",
-  "author": "FurryClicker contributors",
+  "author": "FurryAutoClicker contributors",
   "private": true,
   "scripts": {
     "dev": "tauri dev",

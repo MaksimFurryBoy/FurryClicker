@@ -1,9 +1,9 @@
-# FurryClicker
+# FurryAutoClicker
 
 Open-source autoclicker for Windows with a cat. A real desktop app —
 Tauri 2 (Rust) + system WebView2. No browser, no internet, no admin rights.
 
-![FurryClicker](docs/preview.png)
+![FurryAutoClicker](docs/preview.png)
 
 *English below · Русская версия: [README.ru.md](README.ru.md)*
 
@@ -33,17 +33,17 @@ Tauri 2 (Rust) + system WebView2. No browser, no internet, no admin rights.
 
 ## Download
 
-The project does not host prebuilt binaries. The repository: https://github.com/MaksimFurryBoy/FurryClicker Build it yourself in a minute —
+The project does not host prebuilt binaries. The repository: https://github.com/MaksimFurryBoy/FurryAutoClicker Build it yourself in a minute —
 the app is tiny and has no external runtime dependencies besides WebView2.
 
 ```bash
-git clone https://github.com/MaksimFurryBoy/FurryClicker.git
-cd FurryClicker
+git clone https://github.com/MaksimFurryBoy/FurryAutoClicker.git
+cd FurryAutoClicker
 npm install        # installs @tauri-apps/cli
-npm run build      # builds FurryClicker.exe + NSIS installer
+npm run build      # builds FurryAutoClicker.exe + NSIS installer
 ```
 
-After the build, the portable app is `src-tauri/target/release/furryclicker.exe`
+After the build, the portable app is `src-tauri/target/release/furryautoclicker.exe`
 and the installer is in `src-tauri/target/release/bundle/nsis/`.
 
 ### Requirements
@@ -77,7 +77,7 @@ tools/                scripts that prepare the cat sprites and icons
 
 ## Data and privacy
 
-All settings live locally in `%APPDATA%\com.furryclicker.app\settings.json`.
+All settings live locally in `%APPDATA%\com.furryautoclicker.app\settings.json`.
 The app has no networking code, no telemetry, no accounts and no API keys.
 
 ## Artwork

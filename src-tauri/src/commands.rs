@@ -213,7 +213,7 @@ pub fn open_overlay(app: AppHandle, st: State<'_, AppState>, mode: String) -> Re
 
     let url = format!("overlay.html?mode={mode}");
     let win = WebviewWindowBuilder::new(&app, "overlay", WebviewUrl::App(url.into()))
-        .title("FurryClicker — выбор области")
+        .title("FurryAutoClicker — выбор области")
         .inner_size(w, h)
         .position(((sw as f64 - w) / 2.0).max(0.0), (sh as f64 - h - 90.0).max(0.0))
         .decorations(false)

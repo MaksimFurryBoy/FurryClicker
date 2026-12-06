@@ -1,4 +1,4 @@
-FurryClicker — автокликер для Windows с котом
+FurryAutoClicker — автокликер для Windows с котом
 ====================================================
 
 Это простое руководство. Разработка и сборка — в README.md / README.ru.md.
@@ -6,7 +6,7 @@ FurryClicker — автокликер для Windows с котом
 
 1. ЧТО ЭТО
 ----------
-FurryClicker — маленькая программа для Windows, которая автоматически
+FurryAutoClicker — маленькая программа для Windows, которая автоматически
 нажимает кнопку мыши или клавишу с заданной скоростью. Окно всегда небольшое,
 работает без интернета.
 
@@ -14,14 +14,14 @@ FurryClicker — маленькая программа для Windows, кото�
 2. КАК ЗАПУСТИТЬ
 ----------------
 Вариант А — готовый файл:
-  * скопируйте FurryClicker.exe куда угодно (например, на рабочий стол);
+  * скопируйте FurryAutoClicker.exe куда угодно (например, на рабочий стол);
   * запустите двойным кликом. Устанавливать не нужно.
 
 Вариант Б — собрать самому:
   * установите Node.js и Rust (ссылки в README.ru.md);
   * откройте папку проекта в терминале;
   * выполните:  npm install   затем   npm run build
-  * готовый файл появится в src-tauri\target\release\furryclicker.exe
+  * готовый файл появится в src-tauri\target\release\furryautoclicker.exe
 
 
 3. КАК ПОЛЬЗОВАТЬСЯ
@@ -47,15 +47,15 @@ FurryClicker — маленькая программа для Windows, кото�
   * Если клики «не работают» в игре — поверх нужной точки находится другое
     окно. Кнопка с прицелом в верхней панели ждёт 5 секунд и трижды кликает
     в точке курсора: успейте переключиться на нужное окно и посмотрите.
-  * Настройки сохраняются в:  %APPDATA%\com.furryclicker.app\settings.json
+  * Настройки сохраняются в:  %APPDATA%\com.furryautoclicker.app\settings.json
 
 
 5. УДАЛЕНИЕ
 -----------
-Просто удалите папку с FurryClicker.exe. Параметры можно удалить отдельно:
-%APPDATA%\com.furryclicker.app
+Просто удалите папку с FurryAutoClicker.exe. Параметры можно удалить отдельно:
+%APPDATA%\com.furryautoclicker.app
 
 
 6. ЛИЦЕНЗИЯ
 -----------
-MIT. Код открыт: https://github.com/MaksimFurryBoy/FurryClicker
+MIT. Код открыт: https://github.com/MaksimFurryBoy/FurryAutoClicker
